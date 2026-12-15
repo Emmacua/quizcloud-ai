@@ -103,7 +103,24 @@ def create_app(config=None):
                             {'role': 'user', 'content': lesson}
                         ],
                         'max_tokens': 768,
-                        'temperature': 0.0
+                        'temperature': 0.0,
+                        'structured_outputs': {
+                            'json': {
+                                'type': 'array',
+                                'minItems': 3,
+                                'maxItems': 3,
+                                'items': {
+                                    'type': 'object',
+                                    'properties': {
+                                        'question': {'type': 'string'},
+                                        'answer': {'type': 'string'},
+                                        'evidence': {'type': 'string'}
+                                    },
+                                    'required': ['question', 'answer', 'evidence'],
+                                    'additionalProperties': False
+                                }
+                            }
+                        }
                     },
                     timeout=180
                 )
